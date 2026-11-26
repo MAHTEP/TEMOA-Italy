@@ -55,6 +55,7 @@ TEMOA-Italy has been employed to analyze various aspects of the Italian energy t
 10. M. Nicoli, “An energy planning perspective about the multi-sectorial synergies and implications of the energy transition,” PhD Thesis, Politecnico di Torino, Turin, 2025. Accessed: Jul. 07, 2025. [Online]. Available: https://iris.polito.it/handle/11583/3001281
 11. M. Cais, M. Nicoli, M. Gandiglio, L. Savoldi et al., “Hybrid superconducting energy pipelines: key cost thresholds and system implications for Italy,” Int. J. Hydrogen Energy, vol. 210, no. 153627, 2026, doi: 10.1016/j.ijhydene.2026.153627.
 12. A. Mastrantuono, M. Nicoli, V. Di Cosmo, D. Mosso, A. Rodrigo de Queiroz, and L. Savoldi, “Key determinants of nuclear fission competitiveness and implications of its potential restart for the Italian power system,” Energy, vol. 360, p. 141475, Sep. 2026, doi: 10.1016/j.energy.2026.141475.
+13. M. Nicoli et al., “Evaluation of marginal and average sectorial GHGs emissions abatement costs using an open-source energy system optimization model: the Italian case study,” Mitigation and Adaptation Strategies for Global Change 2026 31:8, vol. 31, no. 8, pp. 99-, Nov. 2026, doi: 10.1007/S11027-026-10368-4.
 
 ## **Contribution**
 
