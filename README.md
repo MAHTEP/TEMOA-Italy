@@ -53,6 +53,9 @@ TEMOA-Italy has been employed to analyze various aspects of the Italian energy t
 8. D. Mosso, G. Colucci, D. Lerede, M. Nicoli, M. S. Piscitelli, and L. Savoldi, “How much do carbon emission reduction strategies comply with a sustainable development of the power sector?,” *Energy Reports*, vol. 11, pp. 3064–3087, Jun. 2024, doi: 10.1016/J.EGYR.2024.02.056.
 9. A. Vai, G. Colucci, M. Nicoli, and L. Savoldi, “A Comprehensive Metric to Assess the Security of Future Energy Systems Through Energy System Optimization Models,” *Energy Proceedings*, vol. 47, 2024, doi: 10.46855/energy-proceedings-11292.
 10. A. Vai, G. Colucci, M. Nicoli, and L. Savoldi, “May the availability of critical raw materials affect the security of energy systems? An analysis for risk-aware energy planning with TEMOA-Italy,” *Mater Today Energy*, vol. 48, no. 101805, 2025, doi: 10.1016/j.mtener.2025.101805.
+11. M. Cais, M. Nicoli, M. Gandiglio, L. Savoldi et al., “Hybrid superconducting energy pipelines: key cost thresholds and system implications for Italy,” Int. J. Hydrogen Energy, vol. 210, no. 153627, 2026, doi: 10.1016/j.ijhydene.2026.153627.
+12. A. Mastrantuono, M. Nicoli, V. Di Cosmo, D. Mosso, A. Rodrigo de Queiroz, and L. Savoldi, “Key determinants of nuclear fission competitiveness and implications of its potential restart for the Italian power system,” Energy, vol. 360, p. 141475, Sep. 2026, doi: 10.1016/j.energy.2026.141475.
+13. M. Nicoli et al., “Evaluation of marginal and average sectorial GHGs emissions abatement costs using an open-source energy system optimization model: the Italian case study,” Mitigation and Adaptation Strategies for Global Change 2026 31:8, vol. 31, no. 8, pp. 99-, Nov. 2026, doi: 10.1007/S11027-026-10368-4.
 
 ## **Contribution**
 
