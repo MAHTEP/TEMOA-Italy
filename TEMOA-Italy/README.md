@@ -10,7 +10,7 @@ Ensure you have the **temoa virtual environment** installed and activated in the
 
 ## Repository Content
 
-The GitHub repository includes several SQL codes, together with their associated SQLite databases and results. Each model is generated, preprocessed, and postprocessed with the same algorithms described in this guide, simply by listing their names in the generator script.
+The GitHub repository includes the SQL codes of several models. The SQLite databases and results are **not** included: generate each database from its SQL code with the [Database Generator](#database-generator), then solve it with TEMOA to obtain the results. All the models are generated, preprocessed, and postprocessed with the same algorithms described in this guide, simply by listing their names in the generator script.
 
 ### Full model
 
@@ -18,7 +18,7 @@ The GitHub repository includes several SQL codes, together with their associated
 
 ### Sectoral models
 
-- **Commercial_Agriculture, Hydrogen_Sequestration, Industry, Residential, Transport** sectoral codes include the same data as the corresponding sectors of TEMOA_Italy. They are intended to be used for **testing model changes** and do not produce meaningful results, since they do not represent, for instance, prices and constraints related to the input commodities of such sectors. They also adopt a single spatial region and a time horizon from 2006 to 2050.
+- **Commercial_Agriculture, Hydrogen_Sequestration, Industry, Residential, Transport** sectoral codes include the same data as the corresponding sectors of TEMOA_Italy. They are intended to be used for **testing model changes** and do not produce meaningful results, since they do not represent, for instance, prices and constraints related to the input commodities of such sectors. They also adopt a single spatial region and a time horizon from 2006 to 2050. Hydrogen_Sequestration additionally includes **fictitious demands** of hydrogen and synfuels, which are not part of TEMOA_Italy and only allow the sector to be run alone.
 - **Power** includes the same data as the TEMOA_Italy power sector, integrated with a simplified modeling of the prices of the input commodities. It can therefore be used as a **stand-alone model** of the Italian power sector only, implemented on a single spatial region and a time horizon from 2006 to 2050.
 
 ### Multi-regional models
@@ -289,7 +289,7 @@ python database_postprocessing.py
 
 ## Troubleshooting
 
-- **Database Connection Errors:** Ensure the `.sqlite` files listed in `file` exist; relative paths are resolved from the folder the script is run from.
+- **Database Connection Errors:** Ensure the `.sqlite` files listed in `file` exist (they are not included in the repository and must be generated and solved first); relative paths are resolved from the folder the script is run from.
 - **No Scenarios Found:** Ensure the database has been solved with TEMOA, so that `output_objective` contains at least one scenario.
 - **No Data Found:** Ensure `tech_list`, the commodity lists, and `regions_list` are correctly specified, and that the corresponding outputs are set to `True` in `result_set`.
 - **Dummy Imports Detected:** The model is using dummy/backstop technologies to meet some demand or constraint; check the `check_dummies` sheet.
