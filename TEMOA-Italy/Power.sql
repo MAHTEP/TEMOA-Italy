@@ -37,13 +37,12 @@ INSERT INTO "commodity" VALUES('ELC_SLB','a','Solid biomass','PJ');
 INSERT INTO "commodity" VALUES('ELC_SOL','p','Solar energy','PJ');
 INSERT INTO "commodity" VALUES('ELC_WIN','p','Wind energy','PJ');
 INSERT INTO "commodity" VALUES('HET','p','Heat','PJ');
-INSERT INTO "commodity" VALUES('SNK_ELC_CO2','a','Power sector - Physical CO2 for storage/utilization','kt');
+INSERT INTO "commodity" VALUES('SNK_ELC_CO2','wa','Power sector - Physical CO2 for storage/utilization','kt');
 INSERT INTO "commodity" VALUES('ELC_CH4','e','Power sector - CH4 emission','t');
 INSERT INTO "commodity" VALUES('ELC_CO2','e','Power sector - CO2 emission','kt');
 INSERT INTO "commodity" VALUES('ELC_N2O','e','Power sector - N2O emission','t');
 INSERT INTO "commodity" VALUES('ELC_DEM','d','Electricity Demand','PJ');
 INSERT INTO "commodity" VALUES('HET_DEM','d','Heat Demand','PJ');
-INSERT INTO "commodity" VALUES('SNK_CO2_CCS','e','Captured CO2 for storage/utilization - Emission','kt');
 INSERT INTO "commodity" VALUES('ALU','a','Aluminum','t');
 INSERT INTO "commodity" VALUES('BOR','a','Boron','t');
 INSERT INTO "commodity" VALUES('CER','a','Cerium','t');
@@ -110,7 +109,7 @@ INSERT INTO "commodity" VALUES('OIL_PTC','a','Petroleum coke','PJ');
 INSERT INTO "commodity" VALUES('SOL','p','Solar energy','PJ');
 INSERT INTO "commodity" VALUES('SYN_NGA','a','Synthetic natural gas','PJ');
 INSERT INTO "commodity" VALUES('WIN','p','Wind energy','PJ');
-INSERT INTO "commodity" VALUES('DMY_OUT','d','Dummy output commodity','DMY_OUT');
+INSERT INTO "commodity" VALUES('DMY_OUT','w','Dummy output commodity','DMY_OUT');
 
 CREATE TABLE allocation (
     demand_comm TEXT REFERENCES commodity(name),
@@ -118,7 +117,6 @@ CREATE TABLE allocation (
     notes       TEXT,
     PRIMARY KEY(demand_comm, driver_name)
 );
-INSERT INTO "allocation" VALUES('DMY_OUT','GDP','');
 
 CREATE TABLE sector_label (
     sector TEXT PRIMARY KEY,
@@ -280,8 +278,8 @@ INSERT INTO "technology" VALUES('STG_ELC_DST_VRFB','ps','STG','',NULL,0,0,1,0,0,
 INSERT INTO "technology" VALUES('STG_H2_TNK','ps','STG','',NULL,0,0,0,0,0,0,0,0,'Storage - Hydrogen - Tank');
 INSERT INTO "technology" VALUES('CCUS_ELC_COA','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Coal power plant w/CCUS');
 INSERT INTO "technology" VALUES('CCUS_ELC_NGA','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Natural gas power plant w/CCUS');
-INSERT INTO "technology" VALUES('CCUS_ELC_COA_LINKED','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'LINKED tech for CCUS_ELC_COA');
-INSERT INTO "technology" VALUES('CCUS_ELC_NGA_LINKED','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'LINKED tech for CCUS_ELC_NGA');
+INSERT INTO "technology" VALUES('CCUS_ELC_COA_AUX','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Auxiliary tech for the CO2 captured by CCUS_ELC_COA');
+INSERT INTO "technology" VALUES('CCUS_ELC_NGA_AUX','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Auxiliary tech for the CO2 captured by CCUS_ELC_NGA');
 INSERT INTO "technology" VALUES('UPS_IMP_COA','p','UPS','',NULL,0,1,0,0,0,0,0,0,'Coal Price');
 INSERT INTO "technology" VALUES('UPS_IMP_NGA','p','UPS','',NULL,0,1,0,0,0,0,0,0,'Natural Gas Price');
 INSERT INTO "technology" VALUES('UPS_IMP_OIL','p','UPS','',NULL,0,1,0,0,0,0,0,0,'Oil and Oil Products Price');
@@ -299,7 +297,6 @@ INSERT INTO "technology" VALUES('DISTR_ELC','p','ELC','',NULL,0,0,0,0,0,0,0,0,''
 INSERT INTO "technology" VALUES('END_USES_ELC','p','ELC','',NULL,1,0,0,0,0,0,0,0,'');
 INSERT INTO "technology" VALUES('END_USES_HET','p','ELC','',NULL,1,0,0,0,0,0,0,0,'');
 INSERT INTO "technology" VALUES('DMY_IMP_TECH','p','UPS','',NULL,1,0,0,0,0,0,0,0,'Dummy import technology');
-INSERT INTO "technology" VALUES('DMY_OUT_TECH','p','UPS','',NULL,1,1,0,0,0,0,0,0,'Dummy technology to produce DMY_OUT');
 INSERT INTO "technology" VALUES('MAT_SUP_ALU','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Aluminum');
 INSERT INTO "technology" VALUES('MAT_SUP_BOR','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Boron');
 INSERT INTO "technology" VALUES('MAT_SUP_CER','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Cerium');
@@ -428,10 +425,10 @@ CREATE TABLE time_of_day (
     notes    TEXT,
     CHECK(hours > 0)
 );
-INSERT INTO "time_of_day" VALUES(1,'afternoon',6.0,NULL);
+INSERT INTO "time_of_day" VALUES(1,'night',9.0,NULL);
 INSERT INTO "time_of_day" VALUES(2,'morning',6.0,NULL);
-INSERT INTO "time_of_day" VALUES(3,'night',9.0,NULL);
-INSERT INTO "time_of_day" VALUES(4,'noon',3.0,NULL);
+INSERT INTO "time_of_day" VALUES(3,'noon',3.0,NULL);
+INSERT INTO "time_of_day" VALUES(4,'afternoon',6.0,NULL);
 
 CREATE TABLE time_season (
     sequence         INTEGER UNIQUE,
@@ -440,10 +437,10 @@ CREATE TABLE time_season (
     notes            TEXT,
     CHECK(segment_fraction >= 0 AND segment_fraction <= 1)
 );
-INSERT INTO "time_season" VALUES(1,'fall',0.252,NULL);
+INSERT INTO "time_season" VALUES(1,'winter',0.2467,NULL);
 INSERT INTO "time_season" VALUES(2,'spring',0.2493,NULL);
 INSERT INTO "time_season" VALUES(3,'summer',0.252,NULL);
-INSERT INTO "time_season" VALUES(4,'winter',0.2467,NULL);
+INSERT INTO "time_season" VALUES(4,'fall',0.252,NULL);
 
 CREATE TABLE capacity_factor_process (
     region  TEXT,
@@ -2093,7 +2090,6 @@ INSERT INTO "demand" VALUES('IT',2035,'HET_DEM',224.79,'PJ','Decarbonization Sce
 INSERT INTO "demand" VALUES('IT',2040,'HET_DEM',236.03,'PJ','Decarbonization Scenario of TEMOA-Italy');
 INSERT INTO "demand" VALUES('IT',2045,'HET_DEM',247.83,'PJ','Decarbonization Scenario of TEMOA-Italy');
 INSERT INTO "demand" VALUES('IT',2050,'HET_DEM',260.22,'PJ','Decarbonization Scenario of TEMOA-Italy');
-INSERT INTO "demand" VALUES('IT',2006,'DMY_OUT',1E6,'PJ','');
 
 CREATE TABLE demand_specific_distribution (
     region      TEXT,
@@ -2541,8 +2537,8 @@ INSERT INTO "efficiency" VALUES('IT','ELC_COA','CCUS_ELC_COA',2020,'ELC_CEN',0.3
 INSERT INTO "efficiency" VALUES('IT','ELC_COA','CCUS_ELC_COA',2035,'ELC_CEN',0.35,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_NGA','CCUS_ELC_NGA',2020,'ELC_CEN',0.48,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_NGA','CCUS_ELC_NGA',2035,'ELC_CEN',0.55,'PJ/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_ELC_COA_LINKED',2020,'SNK_ELC_CO2',1.00,'kt/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_ELC_NGA_LINKED',2020,'SNK_ELC_CO2',1.00,'kt/(ethos)','');
+INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_ELC_COA_AUX',2020,'SNK_ELC_CO2',1.00,'kt/(ethos)','');
+INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_ELC_NGA_AUX',2020,'SNK_ELC_CO2',1.00,'kt/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_CEN','DISTR_ELC',2007,'ELC_DST',0.95,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_DST','END_USES_ELC',2007,'ELC_DEM',1.00,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','HET','END_USES_HET',2007,'HET_DEM',1.00,'PJ/(PJ)','');
@@ -2566,8 +2562,6 @@ INSERT INTO "efficiency" VALUES('IT','ethos','DMY_IMP_TECH',2007,'ELC_SLB',1.0,'
 INSERT INTO "efficiency" VALUES('IT','ethos','DMY_IMP_TECH',2007,'ELC_SOL',1.0,'PJ/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','DMY_IMP_TECH',2007,'ELC_WIN',1.0,'PJ/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','DMY_IMP_TECH',2007,'SYN_NGA',1.0,'PJ/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','DMY_OUT_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','SNK_ELC_CO2','DMY_OUT_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(kt)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_ALU',2007,'ALU',1.00,'t/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_BOR',2007,'BOR',1.00,'t/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_CER',2007,'CER',1.00,'t/(ethos)','');
@@ -2627,21 +2621,6 @@ CREATE TABLE elasticity (
     notes       TEXT,
     PRIMARY KEY(region, period, demand_comm)
 );
-INSERT INTO "elasticity" VALUES('IT',2007,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2008,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2010,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2012,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2014,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2016,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2018,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2020,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2022,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2025,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2030,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2035,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2040,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2045,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2050,'DMY_OUT',0.00,NULL,NULL);
 
 CREATE TABLE emission_activity (
     region      TEXT,
@@ -2659,12 +2638,8 @@ INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','BIO_METH','ELC_FT_NGA',20
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','H2_BL','ELC_FT_NGA',2020,'ELC_NGA',-56.10,'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','ELC_COA','CCUS_ELC_COA',2020,'ELC_CEN',-101.16/0.32*0.90,'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','ELC_COA','CCUS_ELC_COA',2035,'ELC_CEN',-101.16/0.35*0.90,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_COA','CCUS_ELC_COA',2020,'ELC_CEN',-(101.16/0.32*0.90),'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_COA','CCUS_ELC_COA',2035,'ELC_CEN',-(101.16/0.35*0.90),'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','ELC_NGA','CCUS_ELC_NGA',2020,'ELC_CEN',-56.10/0.48*0.90,'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','ELC_NGA','CCUS_ELC_NGA',2035,'ELC_CEN',-56.10/0.55*0.90,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_NGA','CCUS_ELC_NGA',2020,'ELC_CEN',-(56.10/0.48*0.90),'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_NGA','CCUS_ELC_NGA',2035,'ELC_CEN',-(56.10/0.55*0.90),'kt/(PJ)','');
 
 CREATE TABLE emission_aggregation (
     emis_agg        TEXT REFERENCES commodity(name),
@@ -2876,9 +2851,9 @@ INSERT INTO "lifetime_tech" VALUES('IT','STG_ELC_CEN_VRFB',12,'year','10.1016/j.
 INSERT INTO "lifetime_tech" VALUES('IT','STG_ELC_DST_VRFB',12,'year','10.1016/j.mtener.2025.101805');
 INSERT INTO "lifetime_tech" VALUES('IT','STG_H2_TNK',22,'year','JRC-EU-TIMES');
 INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_COA',30,'year','NREL');
-INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_COA_LINKED',30,'year','NREL');
+INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_COA_AUX',30,'year','NREL');
 INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_NGA',30,'year','NREL');
-INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_NGA_LINKED',30,'year','NREL');
+INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_NGA_AUX',30,'year','NREL');
 
 CREATE TABLE operator (
     operator TEXT PRIMARY KEY,
@@ -2886,7 +2861,7 @@ CREATE TABLE operator (
 );
 INSERT INTO "operator" VALUES('le','less-than-or-equal (≤)');
 INSERT INTO "operator" VALUES('ge','greater-than-or-equal (≥)');
-INSERT INTO "operator" VALUES('eq','equal (=)');
+INSERT INTO "operator" VALUES('e','equal (=)');
 
 CREATE TABLE limit_activity (
     region       TEXT,
@@ -3303,6 +3278,10 @@ CREATE TABLE limit_activity_share (
     notes       TEXT,
     PRIMARY KEY(region, period, sub_group, super_group, operator)
 );
+INSERT INTO "limit_activity_share" VALUES('IT',2020,'CCUS_ELC_COA_AUX','CCUS_ELC_COA','e',101.16/0.32*0.90,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2035,'CCUS_ELC_COA_AUX','CCUS_ELC_COA','e',101.16/0.35*0.90,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2020,'CCUS_ELC_NGA_AUX','CCUS_ELC_NGA','e',56.10/0.48*0.90,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2035,'CCUS_ELC_NGA_AUX','CCUS_ELC_NGA','e',56.10/0.55*0.90,'kt/(PJ), captured CO2 per unit of activity');
 
 CREATE TABLE limit_annual_capacity_factor (
     region       TEXT,
@@ -4032,8 +4011,6 @@ CREATE TABLE linked_tech (
     notes          TEXT,
     PRIMARY KEY(primary_region, primary_tech, emis_comm)
 );
-INSERT INTO "linked_tech" VALUES('IT','CCUS_ELC_COA','SNK_CO2_CCS','CCUS_ELC_COA_LINKED','');
-INSERT INTO "linked_tech" VALUES('IT','CCUS_ELC_NGA','SNK_CO2_CCS','CCUS_ELC_NGA_LINKED','');
 
 CREATE TABLE loan_lifetime_process (
     region   TEXT,

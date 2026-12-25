@@ -25,7 +25,6 @@ INSERT INTO "commodity" VALUES('H2_EL_SOEC','p','Hydrogen from SOEC','PJ');
 INSERT INTO "commodity" VALUES('H2_BL','p','Hydrogen for blending','PJ');
 INSERT INTO "commodity" VALUES('H2_SF','p','Hydrogen for synfuels production','PJ');
 INSERT INTO "commodity" VALUES('SNK_CO2','a','Captured CO2 for storage/utilization - Physical','kt');
-INSERT INTO "commodity" VALUES('SNK_CO2_CCS','e','Captured CO2 for storage/utilization - Emission','kt');
 INSERT INTO "commodity" VALUES('CHR','a','Chromium','t');
 INSERT INTO "commodity" VALUES('COB','a','Cobalt','t');
 INSERT INTO "commodity" VALUES('COP','a','Copper','t');
@@ -41,7 +40,7 @@ INSERT INTO "commodity" VALUES('YTT','a','Yttrium','t');
 INSERT INTO "commodity" VALUES('VAN','a','Vanadium','t');
 INSERT INTO "commodity" VALUES('ZIR','a','Zirconium','t');
 INSERT INTO "commodity" VALUES('ethos','s','Dummy input commodity for primary energy technologies','ethos');
-INSERT INTO "commodity" VALUES('DMY_OUT','d','Dummy output commodity','DMY_OUT');
+INSERT INTO "commodity" VALUES('DMY_OUT','w','Dummy output commodity','DMY_OUT');
 INSERT INTO "commodity" VALUES('BIO_SLB','s','Solid biomass','PJ');
 INSERT INTO "commodity" VALUES('COA_HCO','s','Hard coal','PJ');
 INSERT INTO "commodity" VALUES('ELC_CEN','p','Electricity (centralized)','PJ');
@@ -60,6 +59,12 @@ INSERT INTO "commodity" VALUES('SYN_DST','a','Synthetic diesel fuel','PJ');
 INSERT INTO "commodity" VALUES('SYN_KER','a','Synthetic kerosene','PJ');
 INSERT INTO "commodity" VALUES('SYN_MET','a','Synthetic methanol','PJ');
 INSERT INTO "commodity" VALUES('SYN_NGA','a','Synthetic natural gas','PJ');
+INSERT INTO "commodity" VALUES('H2_DEM','d','Hydrogen demand (fictitious)','PJ');
+INSERT INTO "commodity" VALUES('H2_BL_DEM','d','Hydrogen for blending demand (fictitious)','PJ');
+INSERT INTO "commodity" VALUES('SYN_DST_DEM','d','Synthetic diesel demand (fictitious)','PJ');
+INSERT INTO "commodity" VALUES('SYN_KER_DEM','d','Synthetic kerosene demand (fictitious)','PJ');
+INSERT INTO "commodity" VALUES('SYN_MET_DEM','d','Synthetic methanol demand (fictitious)','PJ');
+INSERT INTO "commodity" VALUES('SYN_NGA_DEM','d','Synthetic natural gas demand (fictitious)','PJ');
 INSERT INTO "commodity" VALUES('TOT_CO2','e','Total CO2 emission','kt');
 INSERT INTO "commodity" VALUES('GWP_100','e','Global warming potential - 100 years','kt');
 INSERT INTO "commodity" VALUES('TRA_CO2','e','Transport - CO2 emission','kt');
@@ -71,7 +76,6 @@ CREATE TABLE allocation (
     notes       TEXT,
     PRIMARY KEY(demand_comm, driver_name)
 );
-INSERT INTO "allocation" VALUES('DMY_OUT','GDP','');
 
 CREATE TABLE sector_label (
     sector TEXT PRIMARY KEY,
@@ -126,19 +130,19 @@ INSERT INTO "technology" VALUES('H2_EL_ALK','p','H2','',NULL,0,0,0,0,0,0,0,0,'Hy
 INSERT INTO "technology" VALUES('H2_EL_PEM','p','H2','',NULL,0,0,0,0,0,0,0,0,'Hydrogen production - PEM electrolyzer');
 INSERT INTO "technology" VALUES('H2_EL_SOEC','p','H2','',NULL,0,0,0,0,0,0,0,0,'Hydrogen production - SOEC');
 INSERT INTO "technology" VALUES('H2_EL_AEM','p','H2','',NULL,0,0,0,0,0,0,0,0,'Hydrogen production - AEM electrolyzer');
-INSERT INTO "technology" VALUES('H2_DMY','p','H2','',NULL,0,0,0,0,0,0,0,0,'Dummy - Hydrogen from electrolysis to Hydrogen');
-INSERT INTO "technology" VALUES('H2_SF_DMY','p','H2','',NULL,0,0,0,0,0,0,0,0,'Dummy - Hydrogen to Hydrogen for synfuels');
+INSERT INTO "technology" VALUES('H2_DMY','p','H2','',NULL,1,0,0,0,0,0,0,0,'Dummy - Hydrogen from electrolysis to Hydrogen');
+INSERT INTO "technology" VALUES('H2_SF_DMY','p','H2','',NULL,1,0,0,0,0,0,0,0,'Dummy - Hydrogen to Hydrogen for synfuels');
 INSERT INTO "technology" VALUES('H2_BL_DMY','p','H2','',NULL,0,0,0,0,0,0,0,0,'Fuel Tech - H2 Delivery from centralized production to blending (COMP+USTOR+TR+BLENDING+(nocosNATGASINF))-ALL');
 INSERT INTO "technology" VALUES('CCUS_H2_SR_NGA','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Natural Gas Steam Reforming w/CCUS');
-INSERT INTO "technology" VALUES('CCUS_H2_SR_NGA_LINKED','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'LINKED tech for CCUS_H2_SR_NGA');
+INSERT INTO "technology" VALUES('CCUS_H2_SR_NGA_AUX','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Auxiliary tech for the CO2 captured by CCUS_H2_SR_NGA');
 INSERT INTO "technology" VALUES('CCUS_H2_GS_COA','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Coal Gasification w/CCUS');
-INSERT INTO "technology" VALUES('CCUS_H2_GS_COA_LINKED','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'LINKED tech for CCUS_H2_GS_COA');
+INSERT INTO "technology" VALUES('CCUS_H2_GS_COA_AUX','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Auxiliary tech for the CO2 captured by CCUS_H2_GS_COA');
 INSERT INTO "technology" VALUES('CCUS_H2_GS_BIO','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Biomass Gasification w/CCUS');
-INSERT INTO "technology" VALUES('CCUS_H2_GS_BIO_LINKED','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'LINKED tech for CCUS_H2_GS_BIO');
+INSERT INTO "technology" VALUES('CCUS_H2_GS_BIO_AUX','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Auxiliary tech for the CO2 captured by CCUS_H2_GS_BIO');
 INSERT INTO "technology" VALUES('CCUS_ELC_COA','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Coal power plant w/CCUS');
-INSERT INTO "technology" VALUES('CCUS_ELC_COA_LINKED','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'LINKED tech for CCUS_ELC_COA');
+INSERT INTO "technology" VALUES('CCUS_ELC_COA_AUX','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Auxiliary tech for the CO2 captured by CCUS_ELC_COA');
 INSERT INTO "technology" VALUES('CCUS_ELC_NGA','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Natural gas power plant w/CCUS');
-INSERT INTO "technology" VALUES('CCUS_ELC_NGA_LINKED','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'LINKED tech for CCUS_ELC_NGA');
+INSERT INTO "technology" VALUES('CCUS_ELC_NGA_AUX','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Auxiliary tech for the CO2 captured by CCUS_ELC_NGA');
 INSERT INTO "technology" VALUES('CCUS_DAC','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Direct Air Capture (DAC) with chemical absorption');
 INSERT INTO "technology" VALUES('SNK_ELC_CO2_AGG','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Aggregation of captured CO2 to SNK_CO2');
 INSERT INTO "technology" VALUES('SNK_IND_CO2_AGG','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Aggregation of captured CO2 to SNK_CO2');
@@ -152,9 +156,10 @@ INSERT INTO "technology" VALUES('SF_DSTKER_DAC','p','CCUS','',NULL,0,0,0,0,0,0,0
 INSERT INTO "technology" VALUES('SF_MEOH_HYDR','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Methanol production from H2C and CO2 (Hydrogenation)');
 INSERT INTO "technology" VALUES('SF_MEOH_COELC','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Methanol production from ELC_CEN and CO2 (Coelectrolysis)');
 INSERT INTO "technology" VALUES('SF_MEOH_DAC','p','CCUS','',NULL,0,0,0,0,0,0,0,0,'Methanol production from ELC_CEN and CO2 (Coelectrolysis-DAC)');
+INSERT INTO "technology" VALUES('END_USES_H2','p','H2','',NULL,1,0,0,0,0,0,0,0,'Hydrogen end uses');
+INSERT INTO "technology" VALUES('END_USES_SYN','p','CCUS','',NULL,1,1,0,0,0,0,0,0,'Synfuels end uses');
 INSERT INTO "technology" VALUES('CCUS_SNK_DGF_ON','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'CO2 physical storage in depleted gas field, onshore');
 INSERT INTO "technology" VALUES('CCUS_SNK_DGF_OFF','p','CCUS','',NULL,0,1,0,0,0,0,0,0,'CO2 physical storage in depleted gas field, offhore');
-INSERT INTO "technology" VALUES('DMY_H2_CCUS_TECH','p','UPS','',NULL,1,0,0,0,0,0,0,0,'Dummy technology to produce hydrogen');
 INSERT INTO "technology" VALUES('MAT_SUP_CHR','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Chromium');
 INSERT INTO "technology" VALUES('MAT_SUP_COB','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Cobalt');
 INSERT INTO "technology" VALUES('MAT_SUP_COP','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Copper');
@@ -218,10 +223,10 @@ CREATE TABLE time_of_day (
     notes    TEXT,
     CHECK(hours > 0)
 );
-INSERT INTO "time_of_day" VALUES(1,'afternoon',6.0,NULL);
+INSERT INTO "time_of_day" VALUES(1,'night',9.0,NULL);
 INSERT INTO "time_of_day" VALUES(2,'morning',6.0,NULL);
-INSERT INTO "time_of_day" VALUES(3,'night',9.0,NULL);
-INSERT INTO "time_of_day" VALUES(4,'noon',3.0,NULL);
+INSERT INTO "time_of_day" VALUES(3,'noon',3.0,NULL);
+INSERT INTO "time_of_day" VALUES(4,'afternoon',6.0,NULL);
 
 CREATE TABLE time_season (
     sequence         INTEGER UNIQUE,
@@ -230,10 +235,10 @@ CREATE TABLE time_season (
     notes            TEXT,
     CHECK(segment_fraction >= 0 AND segment_fraction <= 1)
 );
-INSERT INTO "time_season" VALUES(1,'fall',0.252,NULL);
+INSERT INTO "time_season" VALUES(1,'winter',0.2467,NULL);
 INSERT INTO "time_season" VALUES(2,'spring',0.2493,NULL);
 INSERT INTO "time_season" VALUES(3,'summer',0.252,NULL);
-INSERT INTO "time_season" VALUES(4,'winter',0.2467,NULL);
+INSERT INTO "time_season" VALUES(4,'fall',0.252,NULL);
 
 CREATE TABLE capacity_factor_process (
     region  TEXT,
@@ -578,7 +583,18 @@ CREATE TABLE demand (
     notes     TEXT,
     PRIMARY KEY(region, period, commodity)
 );
-INSERT INTO "demand" VALUES('IT',2006,'DMY_OUT',1E6,'PJ','');
+INSERT INTO "demand" VALUES('IT',2025,'H2_DEM',20.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2050,'H2_DEM',170.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2025,'H2_BL_DEM',5.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2050,'H2_BL_DEM',30.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2025,'SYN_DST_DEM',5.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2050,'SYN_DST_DEM',55.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2025,'SYN_KER_DEM',5.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2050,'SYN_KER_DEM',55.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2025,'SYN_MET_DEM',5.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2050,'SYN_MET_DEM',55.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2025,'SYN_NGA_DEM',5.00,'PJ','Fictitious');
+INSERT INTO "demand" VALUES('IT',2050,'SYN_NGA_DEM',30.00,'PJ','Fictitious');
 
 CREATE TABLE demand_specific_distribution (
     region      TEXT,
@@ -699,15 +715,15 @@ INSERT INTO "efficiency" VALUES('IT','ELC_CEN','CCUS_H2_GS_COA',2030,'H2',0.60,'
 INSERT INTO "efficiency" VALUES('IT','COA_HCO','CCUS_H2_GS_COA',2030,'H2',0.60,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_CEN','CCUS_H2_GS_BIO',2020,'H2',0.51,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','BIO_SLB','CCUS_H2_GS_BIO',2020,'H2',0.51,'PJ/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_H2_SR_NGA_LINKED',2020,'SNK_CO2',1.00,'kt/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_H2_GS_COA_LINKED',2020,'SNK_CO2',1.00,'kt/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_H2_GS_BIO_LINKED',2020,'SNK_CO2',1.00,'kt/(ethos)','');
+INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_H2_SR_NGA_AUX',2020,'SNK_CO2',1.00,'kt/(ethos)','');
+INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_H2_GS_COA_AUX',2020,'SNK_CO2',1.00,'kt/(ethos)','');
+INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_H2_GS_BIO_AUX',2020,'SNK_CO2',1.00,'kt/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_COA','CCUS_ELC_COA',2020,'ELC_CEN',0.32,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_COA','CCUS_ELC_COA',2035,'ELC_CEN',0.35,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_NGA','CCUS_ELC_NGA',2020,'ELC_CEN',0.48,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_NGA','CCUS_ELC_NGA',2035,'ELC_CEN',0.55,'PJ/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_ELC_COA_LINKED',2020,'SNK_ELC_CO2',1.00,'kt/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_ELC_NGA_LINKED',2020,'SNK_ELC_CO2',1.00,'kt/(ethos)','');
+INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_ELC_COA_AUX',2020,'SNK_ELC_CO2',1.00,'kt/(ethos)','');
+INSERT INTO "efficiency" VALUES('IT','ethos','CCUS_ELC_NGA_AUX',2020,'SNK_ELC_CO2',1.00,'kt/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_DST','CCUS_DAC',2020,'SNK_CO2',89.29,'kt/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','HET','CCUS_DAC',2020,'SNK_CO2',89.29,'kt/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_DST','CCUS_DAC',2030,'SNK_CO2',111.61,'kt/(PJ)','');
@@ -744,16 +760,15 @@ INSERT INTO "efficiency" VALUES('IT','SNK_CO2','SF_MEOH_COELC',2025,'SYN_MET',0.
 INSERT INTO "efficiency" VALUES('IT','ELC_CEN','SF_MEOH_COELC',2030,'SYN_MET',0.01408,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','SNK_CO2','SF_MEOH_COELC',2030,'SYN_MET',0.01408,'PJ/(kt)','');
 INSERT INTO "efficiency" VALUES('IT','ELC_CEN','SF_MEOH_DAC',2025,'SYN_MET',0.33,'PJ/(PJ)','');
+INSERT INTO "efficiency" VALUES('IT','H2','END_USES_H2',2025,'H2_DEM',1.00,'PJ/(PJ)','');
+INSERT INTO "efficiency" VALUES('IT','H2_EL_SOEC','END_USES_H2',2025,'H2_DEM',1.00,'PJ/(PJ)','');
+INSERT INTO "efficiency" VALUES('IT','H2_BL','END_USES_H2',2025,'H2_BL_DEM',1.00,'PJ/(PJ)','');
+INSERT INTO "efficiency" VALUES('IT','SYN_DST','END_USES_SYN',2025,'SYN_DST_DEM',1.00,'PJ/(PJ)','');
+INSERT INTO "efficiency" VALUES('IT','SYN_KER','END_USES_SYN',2025,'SYN_KER_DEM',1.00,'PJ/(PJ)','');
+INSERT INTO "efficiency" VALUES('IT','SYN_MET','END_USES_SYN',2025,'SYN_MET_DEM',1.00,'PJ/(PJ)','');
+INSERT INTO "efficiency" VALUES('IT','SYN_NGA','END_USES_SYN',2025,'SYN_NGA_DEM',1.00,'PJ/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','SNK_CO2','CCUS_SNK_DGF_ON',2020,'DMY_OUT',1.00,'DMY_OUT/(kt)','');
 INSERT INTO "efficiency" VALUES('IT','SNK_CO2','CCUS_SNK_DGF_OFF',2020,'DMY_OUT',1.00,'DMY_OUT/(kt)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','DMY_H2_CCUS_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','H2','DMY_H2_CCUS_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','H2_BL','DMY_H2_CCUS_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','H2_EL_SOEC','DMY_H2_CCUS_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','SYN_NGA','DMY_H2_CCUS_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','SYN_DST','DMY_H2_CCUS_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','SYN_KER','DMY_H2_CCUS_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(PJ)','');
-INSERT INTO "efficiency" VALUES('IT','SYN_MET','DMY_H2_CCUS_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(PJ)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_CHR',2007,'CHR',1.00,'t/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_COB',2007,'COB',1.00,'t/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_COP',2007,'COP',1.00,'t/(ethos)','');
@@ -792,21 +807,6 @@ CREATE TABLE elasticity (
     notes       TEXT,
     PRIMARY KEY(region, period, demand_comm)
 );
-INSERT INTO "elasticity" VALUES('IT',2007,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2008,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2010,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2012,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2014,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2016,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2018,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2020,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2022,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2025,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2030,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2035,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2040,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2045,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2050,'DMY_OUT',0.00,NULL,NULL);
 
 CREATE TABLE emission_activity (
     region      TEXT,
@@ -830,28 +830,14 @@ INSERT INTO "emission_activity" VALUES('IT','UPS_CO2','OIL_HFO','H2_PO_OIL',2014
 INSERT INTO "emission_activity" VALUES('IT','UPS_CO2','BIO_SLB','H2_SR_BIO',2014,'H2',0.0001/0.71,'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','UPS_CO2','BIO_SLB','H2_GS_BIO',2014,'H2',0.0001/0.42,'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','UPS_CO2','GAS_NGA','CCUS_H2_SR_NGA',2020,'H2',56.10/0.55*0.20,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','GAS_NGA','CCUS_H2_SR_NGA',2020,'H2',-(56.10/0.55*0.80),'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','UPS_CO2','GAS_NGA','CCUS_H2_SR_NGA',2030,'H2',56.10/0.63*0.20,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','GAS_NGA','CCUS_H2_SR_NGA',2030,'H2',-(56.10/0.63*0.80),'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_CEN','CCUS_H2_SR_NGA',2020,'H2',0.0,'kt/(PJ)','no capture on this flow (linked tech)');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_CEN','CCUS_H2_SR_NGA',2030,'H2',0.0,'kt/(PJ)','no capture on this flow (linked tech)');
 INSERT INTO "emission_activity" VALUES('IT','UPS_CO2','COA_HCO','CCUS_H2_GS_COA',2020,'H2',101.16/0.56*0.20,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','COA_HCO','CCUS_H2_GS_COA',2020,'H2',-(101.16/0.56*0.80),'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','UPS_CO2','COA_HCO','CCUS_H2_GS_COA',2030,'H2',101.16/0.60*0.20,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','COA_HCO','CCUS_H2_GS_COA',2030,'H2',-(101.16/0.60*0.80),'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_CEN','CCUS_H2_GS_COA',2020,'H2',0.0,'kt/(PJ)','no capture on this flow (linked tech)');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_CEN','CCUS_H2_GS_COA',2030,'H2',0.0,'kt/(PJ)','no capture on this flow (linked tech)');
 INSERT INTO "emission_activity" VALUES('IT','UPS_CO2','BIO_SLB','CCUS_H2_GS_BIO',2020,'H2',-112.00/0.51*0.80,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','BIO_SLB','CCUS_H2_GS_BIO',2020,'H2',-(112.00/0.51*0.80),'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_CEN','CCUS_H2_GS_BIO',2020,'H2',0.0,'kt/(PJ)','no capture on this flow (linked tech)');
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','ELC_COA','CCUS_ELC_COA',2020,'ELC_CEN',-101.16/0.32*0.90,'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','ELC_COA','CCUS_ELC_COA',2035,'ELC_CEN',-101.16/0.35*0.90,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_COA','CCUS_ELC_COA',2020,'ELC_CEN',-(101.16/0.32*0.90),'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_COA','CCUS_ELC_COA',2035,'ELC_CEN',-(101.16/0.35*0.90),'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','ELC_NGA','CCUS_ELC_NGA',2020,'ELC_CEN',-56.10/0.48*0.90,'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','ELC_CO2','ELC_NGA','CCUS_ELC_NGA',2035,'ELC_CEN',-56.10/0.55*0.90,'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_NGA','CCUS_ELC_NGA',2020,'ELC_CEN',-(56.10/0.48*0.90),'kt/(PJ)','');
-INSERT INTO "emission_activity" VALUES('IT','SNK_CO2_CCS','ELC_NGA','CCUS_ELC_NGA',2035,'ELC_CEN',-(56.10/0.55*0.90),'kt/(PJ)','');
 INSERT INTO "emission_activity" VALUES('IT','TOT_CO2','ELC_DST','CCUS_DAC',2020,'SNK_CO2',-1.0,'kt/(kt)','');
 INSERT INTO "emission_activity" VALUES('IT','TOT_CO2','HET','CCUS_DAC',2020,'SNK_CO2',-1.0,'kt/(kt)','');
 INSERT INTO "emission_activity" VALUES('IT','GWP_100','ELC_DST','CCUS_DAC',2020,'SNK_CO2',-1.0,'kt/(kt)','');
@@ -960,15 +946,15 @@ INSERT INTO "lifetime_tech" VALUES('IT','H2_GS_BIO',20,'year','');
 INSERT INTO "lifetime_tech" VALUES('IT','H2_SR_ETH',10,'year','');
 INSERT INTO "lifetime_tech" VALUES('IT','H2_BL_DMY',30,'year','');
 INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_SR_NGA',20,'year','');
-INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_SR_NGA_LINKED',20,'year','');
+INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_SR_NGA_AUX',20,'year','');
 INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_GS_COA',20,'year','');
-INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_GS_COA_LINKED',20,'year','');
+INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_GS_COA_AUX',20,'year','');
 INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_GS_BIO',20,'year','');
-INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_GS_BIO_LINKED',20,'year','');
+INSERT INTO "lifetime_tech" VALUES('IT','CCUS_H2_GS_BIO_AUX',20,'year','');
 INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_COA',30,'year','NREL');
-INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_COA_LINKED',30,'year','NREL');
+INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_COA_AUX',30,'year','NREL');
 INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_NGA',30,'year','NREL');
-INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_NGA_LINKED',30,'year','NREL');
+INSERT INTO "lifetime_tech" VALUES('IT','CCUS_ELC_NGA_AUX',30,'year','NREL');
 INSERT INTO "lifetime_tech" VALUES('IT','CCUS_DAC',25,'year','JRC-EU-TIMES');
 INSERT INTO "lifetime_tech" VALUES('IT','SF_NGA_METH',25,'year','JRC-EU-TIMES');
 INSERT INTO "lifetime_tech" VALUES('IT','SF_DST_HYDR',20,'year','JRC-EU-TIMES');
@@ -988,7 +974,7 @@ CREATE TABLE operator (
 );
 INSERT INTO "operator" VALUES('le','less-than-or-equal (≤)');
 INSERT INTO "operator" VALUES('ge','greater-than-or-equal (≥)');
-INSERT INTO "operator" VALUES('eq','equal (=)');
+INSERT INTO "operator" VALUES('e','equal (=)');
 
 CREATE TABLE limit_activity (
     region       TEXT,
@@ -1042,6 +1028,15 @@ CREATE TABLE limit_activity_share (
     notes       TEXT,
     PRIMARY KEY(region, period, sub_group, super_group, operator)
 );
+INSERT INTO "limit_activity_share" VALUES('IT',2020,'CCUS_H2_SR_NGA_AUX','CCUS_H2_SR_NGA','e',0.97*56.10/0.55*0.80,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2030,'CCUS_H2_SR_NGA_AUX','CCUS_H2_SR_NGA','e',0.97*56.10/0.63*0.80,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2020,'CCUS_H2_GS_COA_AUX','CCUS_H2_GS_COA','e',0.99*101.16/0.56*0.80,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2030,'CCUS_H2_GS_COA_AUX','CCUS_H2_GS_COA','e',0.99*101.16/0.60*0.80,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2020,'CCUS_H2_GS_BIO_AUX','CCUS_H2_GS_BIO','e',0.93*112.00/0.51*0.80,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2020,'CCUS_ELC_COA_AUX','CCUS_ELC_COA','e',101.16/0.32*0.90,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2035,'CCUS_ELC_COA_AUX','CCUS_ELC_COA','e',101.16/0.35*0.90,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2020,'CCUS_ELC_NGA_AUX','CCUS_ELC_NGA','e',56.10/0.48*0.90,'kt/(PJ), captured CO2 per unit of activity');
+INSERT INTO "limit_activity_share" VALUES('IT',2035,'CCUS_ELC_NGA_AUX','CCUS_ELC_NGA','e',56.10/0.55*0.90,'kt/(PJ), captured CO2 per unit of activity');
 
 CREATE TABLE limit_annual_capacity_factor (
     region       TEXT,
@@ -1339,11 +1334,6 @@ CREATE TABLE linked_tech (
     notes          TEXT,
     PRIMARY KEY(primary_region, primary_tech, emis_comm)
 );
-INSERT INTO "linked_tech" VALUES ('IT','CCUS_H2_SR_NGA','SNK_CO2_CCS','CCUS_H2_SR_NGA_LINKED','');
-INSERT INTO "linked_tech" VALUES ('IT','CCUS_H2_GS_COA','SNK_CO2_CCS','CCUS_H2_GS_COA_LINKED','');
-INSERT INTO "linked_tech" VALUES ('IT','CCUS_H2_GS_BIO','SNK_CO2_CCS','CCUS_H2_GS_BIO_LINKED','');
-INSERT INTO "linked_tech" VALUES ('IT','CCUS_ELC_COA','SNK_CO2_CCS','CCUS_ELC_COA_LINKED','');
-INSERT INTO "linked_tech" VALUES ('IT','CCUS_ELC_NGA','SNK_CO2_CCS','CCUS_ELC_NGA_LINKED','');
 
 CREATE TABLE loan_lifetime_process (
     region   TEXT,
