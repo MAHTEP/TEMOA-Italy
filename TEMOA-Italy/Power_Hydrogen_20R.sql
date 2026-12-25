@@ -524,10 +524,10 @@ CREATE TABLE time_of_day (
     notes    TEXT,
     CHECK(hours > 0)
 );
-INSERT INTO "time_of_day" VALUES(1,'afternoon',6.0,NULL);
+INSERT INTO "time_of_day" VALUES(1,'night',9.0,NULL);
 INSERT INTO "time_of_day" VALUES(2,'morning',6.0,NULL);
-INSERT INTO "time_of_day" VALUES(3,'night',9.0,NULL);
-INSERT INTO "time_of_day" VALUES(4,'noon',3.0,NULL);
+INSERT INTO "time_of_day" VALUES(3,'noon',3.0,NULL);
+INSERT INTO "time_of_day" VALUES(4,'afternoon',6.0,NULL);
 
 CREATE TABLE time_season (
     sequence         INTEGER UNIQUE,
@@ -536,10 +536,10 @@ CREATE TABLE time_season (
     notes            TEXT,
     CHECK(segment_fraction >= 0 AND segment_fraction <= 1)
 );
-INSERT INTO "time_season" VALUES(1,'fall',0.2439,NULL);
+INSERT INTO "time_season" VALUES(1,'winter',0.2465,NULL);
 INSERT INTO "time_season" VALUES(2,'spring',0.252,NULL);
 INSERT INTO "time_season" VALUES(3,'summer',0.2576,NULL);
-INSERT INTO "time_season" VALUES(4,'winter',0.2465,NULL);
+INSERT INTO "time_season" VALUES(4,'fall',0.2439,NULL);
 
 CREATE TABLE capacity_factor_process (
     region  TEXT,
