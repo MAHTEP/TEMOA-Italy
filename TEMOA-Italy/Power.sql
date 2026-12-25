@@ -37,7 +37,7 @@ INSERT INTO "commodity" VALUES('ELC_SLB','a','Solid biomass','PJ');
 INSERT INTO "commodity" VALUES('ELC_SOL','p','Solar energy','PJ');
 INSERT INTO "commodity" VALUES('ELC_WIN','p','Wind energy','PJ');
 INSERT INTO "commodity" VALUES('HET','p','Heat','PJ');
-INSERT INTO "commodity" VALUES('SNK_ELC_CO2','a','Power sector - Physical CO2 for storage/utilization','kt');
+INSERT INTO "commodity" VALUES('SNK_ELC_CO2','wa','Power sector - Physical CO2 for storage/utilization','kt');
 INSERT INTO "commodity" VALUES('ELC_CH4','e','Power sector - CH4 emission','t');
 INSERT INTO "commodity" VALUES('ELC_CO2','e','Power sector - CO2 emission','kt');
 INSERT INTO "commodity" VALUES('ELC_N2O','e','Power sector - N2O emission','t');
@@ -109,7 +109,7 @@ INSERT INTO "commodity" VALUES('OIL_PTC','a','Petroleum coke','PJ');
 INSERT INTO "commodity" VALUES('SOL','p','Solar energy','PJ');
 INSERT INTO "commodity" VALUES('SYN_NGA','a','Synthetic natural gas','PJ');
 INSERT INTO "commodity" VALUES('WIN','p','Wind energy','PJ');
-INSERT INTO "commodity" VALUES('DMY_OUT','d','Dummy output commodity','DMY_OUT');
+INSERT INTO "commodity" VALUES('DMY_OUT','w','Dummy output commodity','DMY_OUT');
 
 CREATE TABLE allocation (
     demand_comm TEXT REFERENCES commodity(name),
@@ -117,7 +117,6 @@ CREATE TABLE allocation (
     notes       TEXT,
     PRIMARY KEY(demand_comm, driver_name)
 );
-INSERT INTO "allocation" VALUES('DMY_OUT','GDP','');
 
 CREATE TABLE sector_label (
     sector TEXT PRIMARY KEY,
@@ -298,7 +297,6 @@ INSERT INTO "technology" VALUES('DISTR_ELC','p','ELC','',NULL,0,0,0,0,0,0,0,0,''
 INSERT INTO "technology" VALUES('END_USES_ELC','p','ELC','',NULL,1,0,0,0,0,0,0,0,'');
 INSERT INTO "technology" VALUES('END_USES_HET','p','ELC','',NULL,1,0,0,0,0,0,0,0,'');
 INSERT INTO "technology" VALUES('DMY_IMP_TECH','p','UPS','',NULL,1,0,0,0,0,0,0,0,'Dummy import technology');
-INSERT INTO "technology" VALUES('DMY_OUT_TECH','p','UPS','',NULL,1,1,0,0,0,0,0,0,'Dummy technology to produce DMY_OUT');
 INSERT INTO "technology" VALUES('MAT_SUP_ALU','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Aluminum');
 INSERT INTO "technology" VALUES('MAT_SUP_BOR','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Boron');
 INSERT INTO "technology" VALUES('MAT_SUP_CER','p','MAT','',NULL,1,1,0,0,0,0,0,0,'Material Supply - Cerium');
@@ -2092,7 +2090,6 @@ INSERT INTO "demand" VALUES('IT',2035,'HET_DEM',224.79,'PJ','Decarbonization Sce
 INSERT INTO "demand" VALUES('IT',2040,'HET_DEM',236.03,'PJ','Decarbonization Scenario of TEMOA-Italy');
 INSERT INTO "demand" VALUES('IT',2045,'HET_DEM',247.83,'PJ','Decarbonization Scenario of TEMOA-Italy');
 INSERT INTO "demand" VALUES('IT',2050,'HET_DEM',260.22,'PJ','Decarbonization Scenario of TEMOA-Italy');
-INSERT INTO "demand" VALUES('IT',2006,'DMY_OUT',1E6,'PJ','');
 
 CREATE TABLE demand_specific_distribution (
     region      TEXT,
@@ -2565,8 +2562,6 @@ INSERT INTO "efficiency" VALUES('IT','ethos','DMY_IMP_TECH',2007,'ELC_SLB',1.0,'
 INSERT INTO "efficiency" VALUES('IT','ethos','DMY_IMP_TECH',2007,'ELC_SOL',1.0,'PJ/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','DMY_IMP_TECH',2007,'ELC_WIN',1.0,'PJ/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','DMY_IMP_TECH',2007,'SYN_NGA',1.0,'PJ/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','ethos','DMY_OUT_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(ethos)','');
-INSERT INTO "efficiency" VALUES('IT','SNK_ELC_CO2','DMY_OUT_TECH',2007,'DMY_OUT',1.00,'DMY_OUT/(kt)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_ALU',2007,'ALU',1.00,'t/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_BOR',2007,'BOR',1.00,'t/(ethos)','');
 INSERT INTO "efficiency" VALUES('IT','ethos','MAT_SUP_CER',2007,'CER',1.00,'t/(ethos)','');
@@ -2626,21 +2621,6 @@ CREATE TABLE elasticity (
     notes       TEXT,
     PRIMARY KEY(region, period, demand_comm)
 );
-INSERT INTO "elasticity" VALUES('IT',2007,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2008,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2010,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2012,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2014,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2016,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2018,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2020,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2022,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2025,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2030,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2035,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2040,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2045,'DMY_OUT',0.00,NULL,NULL);
-INSERT INTO "elasticity" VALUES('IT',2050,'DMY_OUT',0.00,NULL,NULL);
 
 CREATE TABLE emission_activity (
     region      TEXT,
