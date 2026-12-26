@@ -1275,11 +1275,12 @@ def preprocess_database(sqlite_database):
         "SELECT name FROM sqlite_master WHERE type='table'")]
     for tbl in tables:
         columns = [c[1] for c in conn.execute(f'PRAGMA table_info("{tbl}")')]
-        if 'tech' in columns and 'vintage' in columns:
-            conn.execute(
-                f'DELETE FROM "{tbl}" WHERE vintage > ? AND tech IN '
-                "(SELECT tech FROM technology WHERE sub_category = 'existing')",
-                (int(base_year),))
+        for col in ('tech', 'tech_or_group'):
+            if col in columns and 'vintage' in columns:
+                conn.execute(
+                    f'DELETE FROM "{tbl}" WHERE vintage > ? AND {col} IN '
+                    "(SELECT tech FROM technology WHERE sub_category = 'existing')",
+                    (int(base_year),))
     conn.commit()
 
     print('_______________________________________________________________________')
