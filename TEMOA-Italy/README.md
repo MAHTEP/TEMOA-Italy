@@ -193,6 +193,7 @@ Each step is guarded by a check on whether the corresponding tables are present 
    - **capacity_credit:** Missing vintages are first filled with the value of the previous vintage; credits are then linearly interpolated over the periods of each vintage, within its lifetime and after the base year.
    - **demand_specific_distribution:** Missing milestone periods after the first anchor take the value of the previous period (no linear interpolation). The table is sorted by region, demand commodity, period, season, and time of day, following the order of `time_season` and `time_of_day`.
    - **lifetime_survival_curve:** Interpolated but **not** extrapolated after the last anchor, so that a process does not survive beyond the end of its curve.
+   - **Existing technologies:** For the technologies with `sub_category = 'existing'` in the `technology` table, all rows with a vintage after the base year are removed, so that their capacity cannot be built again. This does not depend on the `retire` flag.
 4. **Validation:** For `limit_tech_input_split[_annual]` and `limit_tech_output_split[_annual]`, the script checks that, for each region, period, and technology, the sum of the `ge` proportions does not exceed 1. Violations are printed as warnings.
 5. **Saving Results:** Saves the processed data back to the SQLite database if enabled in `save_tosql`.
 
