@@ -153,10 +153,11 @@ def _expand_cost_over_lifetime(df, time_periods, last_existing, lifetime_tech_df
         vintage onwards;
       - several anchors: the cost is linearly interpolated between the anchor
         periods and kept constant after the last anchor, giving one cost per
-        vintage.
+        period.
     Each vintage then gets one row per milestone period within its lifetime
-    (lifetime_process, else lifetime_tech, else the default). Rows for
-    existing periods (<= last_existing) are dropped.
+    (lifetime_process, else lifetime_tech, else the default), with
+    the cost of that period. Rows for existing periods (<= last_existing) are
+    dropped.
     """
     if df.empty:
         return df.iloc[0:0].copy()
@@ -203,7 +204,7 @@ def _expand_cost_over_lifetime(df, time_periods, last_existing, lifetime_tech_df
                     'period':  int(year_p),
                     'tech':    tech_i,
                     'vintage': int(year_vintage),
-                    'cost':    float(np.format_float_scientific(cost_by_vintage[year_vintage])),
+                    'cost':    float(np.format_float_scientific(cost_by_vintage[year_p])),
                     'units':   units,
                     'notes':   notes,
                 })
