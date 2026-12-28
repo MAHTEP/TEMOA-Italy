@@ -13139,19 +13139,13 @@ INSERT INTO "limit_activity" VALUES('IT',2040,'SNK_UPS_CO2_AGG','le',220,'kt',''
 INSERT INTO "limit_activity" VALUES('IT',2045,'SNK_UPS_CO2_AGG','le',680,'kt','');
 INSERT INTO "limit_activity" VALUES('IT',2050,'SNK_UPS_CO2_AGG','le',2100,'kt','');
 INSERT INTO "limit_activity" VALUES('IT',2020,'CCUS_SNK_DGF_ON','le',0,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2025,'CCUS_SNK_DGF_ON','le',10,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2030,'CCUS_SNK_DGF_ON','le',100,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2035,'CCUS_SNK_DGF_ON','le',760,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2040,'CCUS_SNK_DGF_ON','le',2830,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2045,'CCUS_SNK_DGF_ON','le',10510,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2050,'CCUS_SNK_DGF_ON','le',14000,'kt','');
 INSERT INTO "limit_activity" VALUES('IT',2020,'CCUS_SNK_DGF_OFF','le',0,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2025,'CCUS_SNK_DGF_OFF','le',1,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2030,'CCUS_SNK_DGF_OFF','le',20,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2035,'CCUS_SNK_DGF_OFF','le',160,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2040,'CCUS_SNK_DGF_OFF','le',870,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2045,'CCUS_SNK_DGF_OFF','le',4680,'kt','');
-INSERT INTO "limit_activity" VALUES('IT',2050,'CCUS_SNK_DGF_OFF','le',6000,'kt','');
+INSERT INTO "limit_activity" VALUES('IT',2025,'CCUS_SNK_DGF_OFF','le',25,'kt','https://www.mase.gov.it/portale/documents/d/guest/mase_studio_ccus_2025-pdf');
+INSERT INTO "limit_activity" VALUES('IT',2030,'CCUS_SNK_DGF_OFF','le',4000,'kt','https://www.mase.gov.it/portale/documents/d/guest/mase_studio_ccus_2025-pdf');
+INSERT INTO "limit_activity" VALUES('IT',2035,'CCUS_SNK_DGF_OFF','le',12000,'kt','https://www.mase.gov.it/portale/documents/d/guest/mase_studio_ccus_2025-pdf');
+INSERT INTO "limit_activity" VALUES('IT',2040,'CCUS_SNK_DGF_OFF','le',16000+2431,'kt','https://www.mase.gov.it/portale/documents/d/guest/mase_studio_ccus_2025-pdf; 1.87% of capacity for Calabria, JRC136709 (2024)');
+INSERT INTO "limit_activity" VALUES('IT',2045,'CCUS_SNK_DGF_OFF','le',16000+2431,'kt','https://www.mase.gov.it/portale/documents/d/guest/mase_studio_ccus_2025-pdf; 1.87% of capacity for Calabria, JRC136709 (2024)');
+INSERT INTO "limit_activity" VALUES('IT',2050,'CCUS_SNK_DGF_OFF','le',16000+2431,'kt','https://www.mase.gov.it/portale/documents/d/guest/mase_studio_ccus_2025-pdf; 1.87% of capacity for Calabria, JRC136709 (2024)');
 INSERT INTO "limit_activity" VALUES('IT',2010,'RES_LG_HAL_IN_GRP','ge',100.00,NULL,'Glm');
 INSERT INTO "limit_activity" VALUES('IT',2050,'RES_LG_HAL_IN_GRP','ge',50.00,NULL,'Glm');
 INSERT INTO "limit_activity" VALUES('IT',2010,'IND_CH_FS_NGA_GRP','ge',19.36,NULL,'PJ');
@@ -14681,8 +14675,8 @@ INSERT INTO "limit_resource" VALUES('IT','UPS_MIN_DSC_HOIL_STEP3','le',1313.01,'
 INSERT INTO "limit_resource" VALUES('IT','UPS_MIN_DSC_NGA_STEP1','le',137.09,'PJ','');
 INSERT INTO "limit_resource" VALUES('IT','UPS_MIN_DSC_NGA_STEP2','le',137.09,'PJ','');
 INSERT INTO "limit_resource" VALUES('IT','UPS_MIN_DSC_NGA_STEP3','le',137.09,'PJ','');
-INSERT INTO "limit_resource" VALUES('IT','CCUS_SNK_DGF_ON','le',3E+07,'kt','');
-INSERT INTO "limit_resource" VALUES('IT','CCUS_SNK_DGF_OFF','le',1E+04,'kt','');
+INSERT INTO "limit_resource" VALUES('IT','CCUS_SNK_DGF_ON','le',0,'kt','Reference case: offshore depleted fields only');
+INSERT INTO "limit_resource" VALUES('IT','CCUS_SNK_DGF_OFF','le',(515000+130000)/5,'kt','https://www.mase.gov.it/portale/documents/d/guest/mase_studio_ccus_2025-pdf');
 
 CREATE TABLE region (
     region TEXT PRIMARY KEY,

@@ -23,7 +23,7 @@ The GitHub repository includes the SQL codes of several models. The SQLite datab
 
 ### Multi-regional models
 
-- **Power_20R** and **Power_Hydrogen_20R** are multi-regional implementations of the power sector and of the power and hydrogen sectors, respectively. They adopt **20 spatial regions**, corresponding to the 20 Italian administrative regions, and a time horizon from 2022 to 2050. Region-specific parameters (e.g. `cost_emission`) must be entered for each of the 20 regions: a region that is not listed in the `region` table makes TEMOA stop while building the model.
+- **Power_20R** and **Power_Hydrogen_20R** are multi-regional implementations of the power sector and of the power and hydrogen sectors, respectively. They adopt **20 spatial regions**, corresponding to the 20 Italian administrative regions, and a time horizon from 2022 to 2050. Region-specific parameters (e.g. `cost_emission`) must be entered for each of the 20 regions: a region that is not listed in the `region` table makes TEMOA stop while building the model. These model versions also explicitly represent CO2 transport across regions with pipelines.
 
 # Database Generator
 
