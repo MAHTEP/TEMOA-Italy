@@ -2957,6 +2957,7 @@ INSERT INTO "limit_activity" VALUES('IT',2014,'ELC_FT_GEO','le',228.71,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2016,'ELC_FT_GEO','le',236.06,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2018,'ELC_FT_GEO','le',230.21,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2020,'ELC_FT_GEO','le',227.79,'PJ','');
+INSERT INTO "limit_activity" VALUES('IT',2050,'ELC_FT_GEO','le',1.10*227.79,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2020,'ELC_FT_NGA','le',1172.00,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2050,'ELC_FT_NGA','le',5*1172.00,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2007,'ELC_CHP_BGS_COG_E','le',2.11,'PJ','');
@@ -3069,6 +3070,7 @@ INSERT INTO "limit_activity" VALUES('IT',2014,'ELC_FT_OIL_PROD_GRP','ge',173.34,
 INSERT INTO "limit_activity" VALUES('IT',2016,'ELC_FT_OIL_PROD_GRP','ge',168.67,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2018,'ELC_FT_OIL_PROD_GRP','ge',155.46,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2020,'ELC_FT_OIL_PROD_GRP','ge',139.33,NULL,'PJ');
+INSERT INTO "limit_activity" VALUES('IT',2040,'ELC_FT_OIL_PROD_GRP','ge',0.00,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2010,'ELC_BMU_GRP','ge',7.34/0.50,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2016,'ELC_BMU_GRP','ge',8.82/0.50,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2050,'ELC_BMU_GRP','ge',0.00/0.50,NULL,'PJ');
@@ -3080,6 +3082,7 @@ INSERT INTO "limit_activity" VALUES('IT',2014,'ELC_HYD_GRP','ge',0.50*164.06,NUL
 INSERT INTO "limit_activity" VALUES('IT',2016,'ELC_HYD_GRP','ge',0.50*133.30,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2018,'ELC_HYD_GRP','ge',0.50*159.82,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2020,'ELC_HYD_GRP','ge',0.50*160.36,NULL,'PJ');
+INSERT INTO "limit_activity" VALUES('IT',2040,'ELC_HYD_GRP','ge',0.00,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2010,'ELC_SOL_GRP','ge',15.25,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2012,'ELC_SOL_GRP','ge',69.17,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2014,'ELC_SOL_GRP','ge',77.38,NULL,'PJ');
@@ -3103,6 +3106,7 @@ INSERT INTO "limit_activity" VALUES('IT',2014,'ELC_BGS_GRP','le',31.02,NULL,'PJ'
 INSERT INTO "limit_activity" VALUES('IT',2016,'ELC_BGS_GRP','le',31.29,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2018,'ELC_BGS_GRP','le',31.33,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2020,'ELC_BGS_GRP','le',30.87,NULL,'PJ');
+INSERT INTO "limit_activity" VALUES('IT',2022,'ELC_BGS_GRP','le',10*30.87,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2010,'ELC_BMU_GRP','le',8.08/0.50,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2016,'ELC_BMU_GRP','le',9.70/0.50,NULL,'PJ');
 INSERT INTO "limit_activity" VALUES('IT',2020,'ELC_BMU_GRP','le',11.64/0.50,NULL,'PJ');

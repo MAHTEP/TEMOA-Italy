@@ -1850,6 +1850,7 @@ INSERT INTO "limit_activity" VALUES('IT',2014,'COM_FT_ELC','le',341.28,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2016,'COM_FT_ELC','le',350.08,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2018,'COM_FT_ELC','le',347.20,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2020,'COM_FT_ELC','le',284.48,'PJ','');
+INSERT INTO "limit_activity" VALUES('IT',2050,'COM_FT_ELC','le',1000.00,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2007,'COM_FT_GEO','le',6.69,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2010,'COM_FT_GEO','le',5.16,'PJ','');
 INSERT INTO "limit_activity" VALUES('IT',2012,'COM_FT_GEO','le',5.16,'PJ','');
@@ -1896,19 +1897,18 @@ CREATE TABLE limit_activity_share (
     notes       TEXT,
     PRIMARY KEY(region, period, sub_group, super_group, operator)
 );
-INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_SH_ELC_GRP','COM_SH_GRP','ge',0.02,'');
-INSERT INTO "limit_activity_share" VALUES('IT',2025,'COM_SH_ELC_GRP','COM_SH_GRP','ge',0.12,'');
-INSERT INTO "limit_activity_share" VALUES('IT',2050,'COM_SH_ELC_GRP','COM_SH_GRP','ge',0.12,'');
-INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_SH_NGA_GRP','COM_SH_GRP','le',0.91,'');
-INSERT INTO "limit_activity_share" VALUES('IT',2050,'COM_SH_NGA_GRP','COM_SH_GRP','le',0.92,'');
-INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_SH_HET_GRP','COM_SH_GRP','le',0.05,'');
-INSERT INTO "limit_activity_share" VALUES('IT',2050,'COM_SH_HET_GRP','COM_SH_GRP','le',0.15,'');
+INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_SH_ELC_GRP','COM_SH_GRP','ge',0.06,'');
+INSERT INTO "limit_activity_share" VALUES('IT',2025,'COM_SH_ELC_GRP','COM_SH_GRP','ge',0.41,'');
+INSERT INTO "limit_activity_share" VALUES('IT',2050,'COM_SH_ELC_GRP','COM_SH_GRP','ge',0.37,'');
 INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_SH_BIO_GRP','COM_SH_GRP','le',0.01,'');
 INSERT INTO "limit_activity_share" VALUES('IT',2050,'COM_SH_BIO_GRP','COM_SH_GRP','le',0.05,'');
 INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_WH_ELC_GRP','COM_WH_GRP','ge',0.30,'');
 INSERT INTO "limit_activity_share" VALUES('IT',2050,'COM_WH_ELC_GRP','COM_WH_GRP','ge',0.28,'');
 INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_WH_HET_GRP','COM_WH_GRP','le',0.05,'');
 INSERT INTO "limit_activity_share" VALUES('IT',2050,'COM_WH_HET_GRP','COM_WH_GRP','le',0.15,'');
+INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_CK_ELC_GRP','COM_CK_GRP','ge',0.20,'');
+INSERT INTO "limit_activity_share" VALUES('IT',2050,'COM_CK_ELC_GRP','COM_CK_GRP','ge',0.38,'');
+INSERT INTO "limit_activity_share" VALUES('IT',2007,'COM_CK_BIO_GRP','COM_CK_GRP','le',0.02,'');
 
 CREATE TABLE limit_annual_capacity_factor (
     region       TEXT,
@@ -2747,12 +2747,13 @@ CREATE TABLE tech_group (
 );
 INSERT INTO "tech_group" VALUES('COM_SH_GRP','');
 INSERT INTO "tech_group" VALUES('COM_SH_ELC_GRP','');
-INSERT INTO "tech_group" VALUES('COM_SH_NGA_GRP','');
-INSERT INTO "tech_group" VALUES('COM_SH_HET_GRP','');
 INSERT INTO "tech_group" VALUES('COM_SH_BIO_GRP','');
 INSERT INTO "tech_group" VALUES('COM_WH_GRP','');
 INSERT INTO "tech_group" VALUES('COM_WH_ELC_GRP','');
 INSERT INTO "tech_group" VALUES('COM_WH_HET_GRP','');
+INSERT INTO "tech_group" VALUES('COM_CK_GRP','');
+INSERT INTO "tech_group" VALUES('COM_CK_ELC_GRP','');
+INSERT INTO "tech_group" VALUES('COM_CK_BIO_GRP','');
 
 CREATE TABLE rps_requirement (
     region      TEXT NOT NULL REFERENCES region(region),
@@ -2790,23 +2791,21 @@ INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_HP_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_HP_NGA_E');
 INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_HP_PRB_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_HT_BIO_E');
+INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_HT_DST_E');
+INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_HT_LPG_E');
 INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_HT_NGA_E');
+INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_LPG_N');
+INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_LPG_SOL_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_NGA_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_NGA_SOL_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_RES_ELC_E');
 INSERT INTO "tech_group_member" VALUES('COM_SH_GRP','COM_SH_WPEL_N');
-INSERT INTO "tech_group_member" VALUES('COM_SH_NGA_GRP','COM_SH_COND_NGA_N');
-INSERT INTO "tech_group_member" VALUES('COM_SH_HET_GRP','COM_SH_HEX_HET_E');
-INSERT INTO "tech_group_member" VALUES('COM_SH_HET_GRP','COM_SH_HEX_HET_N');
+INSERT INTO "tech_group_member" VALUES('COM_SH_ELC_GRP','COM_SH_GEO_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_ELC_GRP','COM_SH_HP_AIR_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_ELC_GRP','COM_SH_HP_ELC_E');
 INSERT INTO "tech_group_member" VALUES('COM_SH_ELC_GRP','COM_SH_HP_N');
-INSERT INTO "tech_group_member" VALUES('COM_SH_NGA_GRP','COM_SH_HP_NGA_E');
 INSERT INTO "tech_group_member" VALUES('COM_SH_ELC_GRP','COM_SH_HP_PRB_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_BIO_GRP','COM_SH_HT_BIO_E');
-INSERT INTO "tech_group_member" VALUES('COM_SH_NGA_GRP','COM_SH_HT_NGA_E');
-INSERT INTO "tech_group_member" VALUES('COM_SH_NGA_GRP','COM_SH_NGA_N');
-INSERT INTO "tech_group_member" VALUES('COM_SH_NGA_GRP','COM_SH_NGA_SOL_N');
 INSERT INTO "tech_group_member" VALUES('COM_SH_ELC_GRP','COM_SH_RES_ELC_E');
 INSERT INTO "tech_group_member" VALUES('COM_SH_BIO_GRP','COM_SH_WPEL_N');
 INSERT INTO "tech_group_member" VALUES('COM_WH_GRP','COM_WH_AHP_ELC_N');
@@ -2830,6 +2829,18 @@ INSERT INTO "tech_group_member" VALUES('COM_WH_ELC_GRP','COM_WH_ELC_E');
 INSERT INTO "tech_group_member" VALUES('COM_WH_ELC_GRP','COM_WH_ELC_N');
 INSERT INTO "tech_group_member" VALUES('COM_WH_HET_GRP','COM_WH_HET_E');
 INSERT INTO "tech_group_member" VALUES('COM_WH_HET_GRP','COM_WH_HEX_HET_N');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_BIO_E');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_BIO_N');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_DST_N');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_ELC_E');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_ELC_N');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_LPG_E');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_LPG_N');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_NGA_E');
+INSERT INTO "tech_group_member" VALUES('COM_CK_GRP','COM_CK_NGA_N');
+INSERT INTO "tech_group_member" VALUES('COM_CK_ELC_GRP','COM_CK_ELC_E');
+INSERT INTO "tech_group_member" VALUES('COM_CK_ELC_GRP','COM_CK_ELC_N');
+INSERT INTO "tech_group_member" VALUES('COM_CK_BIO_GRP','COM_CK_BIO_N');
 
 CREATE TABLE time_season_sequential (
     sequence         INTEGER UNIQUE,
