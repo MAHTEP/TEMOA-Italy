@@ -970,9 +970,9 @@ INSERT INTO "currency" VALUES('EUR19',1.01,'',NULL,'Eurostat HICP, EU27');
 INSERT INTO "currency" VALUES('EUR20',1.00,'REF',NULL,'Eurostat HICP, EU27');
 INSERT INTO "currency" VALUES('EUR21',0.97,'',NULL,'Eurostat HICP, EU27');
 INSERT INTO "currency" VALUES('EUR22',0.92,'',NULL,'Eurostat HICP, EU27 (gives 0.89)');
-INSERT INTO "currency" VALUES('EUR23',0.85,'',NULL,'Eurostat HICP, euro area');
-INSERT INTO "currency" VALUES('EUR24',0.83,'',NULL,'Eurostat HICP, euro area');
-INSERT INTO "currency" VALUES('EUR25',0.82,'',NULL,'Eurostat HICP, euro area');
+INSERT INTO "currency" VALUES('EUR23',0.84,'',NULL,'Eurostat HICP, EU27');
+INSERT INTO "currency" VALUES('EUR24',0.82,'',NULL,'Eurostat HICP, EU27');
+INSERT INTO "currency" VALUES('EUR25',0.80,'',NULL,'Eurostat HICP, EU27');
 INSERT INTO "currency" VALUES('USD00',1.57,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
 INSERT INTO "currency" VALUES('USD01',1.55,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
 INSERT INTO "currency" VALUES('USD02',1.43,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
@@ -996,9 +996,9 @@ INSERT INTO "currency" VALUES('USD19',0.90,'',NULL,'Eurostat HICP, EU27, and ave
 INSERT INTO "currency" VALUES('USD20',0.88,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
 INSERT INTO "currency" VALUES('USD21',0.82,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
 INSERT INTO "currency" VALUES('USD22',0.86,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
-INSERT INTO "currency" VALUES('USD23',0.79,'',NULL,'Eurostat HICP, euro area, and average exchange rate');
-INSERT INTO "currency" VALUES('USD24',0.77,'',NULL,'Eurostat HICP, euro area, and average exchange rate');
-INSERT INTO "currency" VALUES('USD25',0.72,'',NULL,'Eurostat HICP, euro area, and average exchange rate');
+INSERT INTO "currency" VALUES('USD23',0.77,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
+INSERT INTO "currency" VALUES('USD24',0.75,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
+INSERT INTO "currency" VALUES('USD25',0.70,'',NULL,'Eurostat HICP, EU27, and average exchange rate');
 
 CREATE TABLE currency_tech (
     tech   TEXT REFERENCES technology(tech),
